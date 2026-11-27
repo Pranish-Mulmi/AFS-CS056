@@ -3,14 +3,32 @@
 @section('title', 'Create Course')
 
 @section('content')
+
 <h1>Create Course</h1>
 
-<form action="{{ route('courses.store') }}" method="POST">
-@csrf
+<form
+    action="{{ route('courses.store') }}"
+    method="POST"
+>
 
-@include('course._form')
+    @csrf
 
-<button type="submit" class="btn">Create Course</button>
-<a href="{{ route('courses.index') }}">Cancel</a>
+    @include('course._form')
+
+    <button
+        type="submit"
+        class="btn btn-success"
+    >
+        Create Course
+    </button>
+
+    <a
+        href="{{ route('courses.index') }}"
+        class="btn btn-secondary"
+    >
+        Cancel
+    </a>
+
 </form>
+
 @endsection
