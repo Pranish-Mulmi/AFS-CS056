@@ -8,15 +8,35 @@
         @csrf
         @method('PUT')
 
-        <x-courses.form
-            :course="$course"
-            submit-label="Update Course"
-        />
-    </form>
+@section('content')
 
-    <p>
-        <a href="{{ route('courses.show', $course) }}">
-            Back to Course Details
-        </a>
-    </p>
-</x-layouts.app>
+<h1>Edit Course</h1>
+
+<form
+    action="{{ route('courses.update', $course) }}"
+    method="POST"
+>
+
+    @csrf
+
+    @method('PUT')
+
+    @include('course._form')
+
+    <button
+        type="submit"
+        class="btn btn-primary"
+    >
+        Update Course
+    </button>
+
+    <a
+        href="{{ route('courses.show', $course) }}"
+        class="btn btn-secondary"
+    >
+        Cancel
+    </a>
+
+</form>
+
+@endsection
