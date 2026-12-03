@@ -1,6 +1,8 @@
-@extends('layouts.app')
+<x-layouts.app title="Create Course">
+    <h1>Create Course</h1>
 
-@section('title', 'Create Course')
+    <form action="{{ route('courses.store') }}" method="POST">
+        @csrf
 
 @section('content')
 

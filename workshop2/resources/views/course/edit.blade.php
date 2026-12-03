@@ -1,6 +1,12 @@
-@extends('layouts.app')
+<x-layouts.app title="Edit Course">
+    <h1>Edit Course</h1>
 
-@section('title', 'Edit Course')
+    <form
+        action="{{ route('courses.update', $course) }}"
+        method="POST"
+    >
+        @csrf
+        @method('PUT')
 
 @section('content')
 

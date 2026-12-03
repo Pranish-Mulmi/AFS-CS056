@@ -1,6 +1,6 @@
-@extends('layouts.app')
 
-@section('title', 'Course Details')
+<x-layouts.app title="Course Details">
+    <h1>Course Details</h1>
 
 @section('content')
 

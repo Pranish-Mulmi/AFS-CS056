@@ -1,9 +1,12 @@
+
 <?php
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\CourseController;
 
 // Public page
 Route::get('/', fn () => view('welcome'))->name('home');
