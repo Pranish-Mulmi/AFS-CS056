@@ -8,80 +8,97 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
-    public function index()
-    {
-        $students = Student::all();
+public function index()
+{
+// Only the page. Students are loaded by JavaScript from students.data
+return view('student.list');
+}
 
-        return view('student.list', [
-            'students' => $students,
-        ]);
-    }
+public function data(Request $request)
+{
+$search = trim((string) $request->query('search', ''));
+$perPage = 10;
 
-    public function create()
-    {
-        return view('student.create');
-    }
+$query = Student::query();
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate($this->rules());
+if ($search !== '') {
+$query->where(function ($q) use ($search) {
+$q->where('name', 'like', '%' . $search . '%')
+->orWhere('email', 'like', '%' . $search . '%');
+});
+}
 
-        $student = Student::create($validated);
+$total = (clone $query)->count();
+$lastPage = max(1, (int) ceil($total / $perPage));
+$page = min(max(1, (int) $request->query('page', 1)), $lastPage);
 
-        return redirect()
-            ->route('students.index')
-            ->with('success', "Student {$student->name} created successfully!");
-    }
+$students = $query
+->orderBy('id')
+->skip(($page - 1) * $perPage)
+->take($perPage)
+->get(['id', 'name', 'email', 'phone']);
 
-    public function show(Student $student)
-    {
-        return view('student.detail', [
-            'student' => $student,
-        ]);
-    }
+return response()->json([
+'students' => $students,
+'current_page' => $page,
+'last_page' => $lastPage,
+]);
+}
 
-    public function edit(Student $student)
-    {
-        return view('student.edit', [
-            'student' => $student,
-        ]);
-    }
+public function create()
+{
+return view('student.create');
+}
 
-    public function update(Request $request, Student $student)
-    {
-        $validated = $request->validate($this->rules($student));
+public function store(Request $request)
+{
+$student = Student::create($request->validate($this->rules()));
 
-        $student->update($validated);
+return redirect()
+->route('students.index')
+->with('success', "Student {$student->name} created successfully!");
+}
 
-        return redirect()
-            ->route('students.show', $student)
-            ->with('success', 'Student updated successfully!');
-    }
+public function show(Student $student)
+{
+return view('student.detail', ['student' => $student]);
+}
 
-    public function destroy(Student $student)
-    {
-        $student->delete();
+public function edit(Student $student)
+{
+return view('student.edit', ['student' => $student]);
 
-        return redirect()
-            ->route('students.index')
-            ->with('success', 'Student deleted successfully!');
-    }
+}
 
-    private function rules(?Student $student = null): array
-    {
-        return [
-            'name' => 'required|string|max:255',
+public function update(Request $request, Student $student)
+{
+$student->update($request->validate($this->rules($student)));
 
-            'email' => [
-                'required',
-                'email',
-                'max:255',
-                Rule::unique('students')->ignore($student?->id),
-            ],
+return redirect()
+->route('students.show', $student)
+->with('success', 'Student updated successfully!');
+}
 
-            'phone' => 'required|string|max:20',
-            'address' => 'nullable|string|max:500',
-            'date_of_birth' => 'nullable|date',
-        ];
-    }
+public function destroy(Student $student)
+{
+$student->delete();
+
+return redirect()
+->route('students.index')
+->with('success', 'Student deleted successfully!');
+}
+
+private function rules(?Student $student = null): array
+{
+return [
+'name' => 'required|string|max:255',
+'email' => [
+'required', 'email', 'max:255',
+Rule::unique('students')->ignore($student?->id),
+],
+'phone' => 'required|string|max:20',
+'address' => 'nullable|string|max:500',
+'date_of_birth' => 'nullable|date',
+];
+}
 }

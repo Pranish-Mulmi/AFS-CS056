@@ -1,0 +1,19 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8212
+    [34mall[39m: [
+      [34;4mApp\Models\Course[39;24m {#8213
+        [34mid[39m: [35m1[39m,
+        [34mname[39m: [32m"[39m[32mChhabi Maharjan[39m[32m"[39m,
+        [34muser_id[39m: [36mnull[39m,
+      },
+      [34;4mApp\Models\Course[39;24m {#8600
+        [34mid[39m: [35m2[39m,
+        [34mname[39m: [32m"[39m[32mAFSD[39m[32m"[39m,
+        [34muser_id[39m: [35m3[39m,
+      },
+      [34;4mApp\Models\Course[39;24m {#8161
+        [34mid[39m: [35m3[39m,
+        [34mname[39m: [32m"[39m[32mPranish Mulmi[39m[32m"[39m,
+        [34muser_id[39m: [35m6[39m,
+      },
+    ],
+  }

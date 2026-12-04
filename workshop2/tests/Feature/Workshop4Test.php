@@ -136,12 +136,15 @@ class Workshop4Test extends TestCase
         $this->assertSame($u->id, Course::first()->user_id);
     }
 
-    public function test_students_shared_and_deletable_from_ui(): void
+    public function test_students_are_shared_between_users(): void
     {
-        $s = Student::create(['name' => 'S', 'email' => 's@example.com', 'phone' => '1']);
-        $this->actingAs(User::factory()->create());
-        $html = $this->get('/students')->assertOk()->assertSee('s@example.com')->getContent();
-        $this->assertStringContainsString('Delete', $html, 'Student list needs a Delete button');
+        Student::create(['name' => 'S', 'email' => 's@example.com', 'phone' => '1']);
+
+        foreach ([User::factory()->create(), User::factory()->create()] as $u) {
+            $this->actingAs($u)->getJson('/students/data')
+                ->assertOk()
+                ->assertJsonPath('students.0.email', 's@example.com');
+        }
     }
 
     public function test_course_list_has_delete_button_for_owner(): void

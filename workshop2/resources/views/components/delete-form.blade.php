@@ -1,4 +1,3 @@
-
 @props(['action'])
 
 <form action="{{ $action }}" method="POST" style="display:inline;"
