@@ -4,33 +4,28 @@
 
 @section('content')
 
-<h1>Login</h1>
+<div class="mx-auto w-full max-w-md">
 
-<form method="POST" action="{{ route('login.submit') }}">
-    @csrf
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-    <div class="mb-3">
-        <label class="form-label" for="email">Email</label>
-        <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control">
-        @error('email')
-            <p class="text-danger">{{ $message }}</p>
-        @enderror
+        <h1 class="mb-6 text-center text-2xl font-semibold text-gray-900">Login</h1>
+
+        <form method="POST" action="{{ route('login.submit') }}">
+            @csrf
+
+            <x-form-input name="email" label="Email" type="email" />
+            <x-form-input name="password" label="Password" type="password" />
+
+            <button type="submit" class="mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 ">Log In</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account?
+            <a href="{{ route('register') }}" class="font-medium text-blue-600 hover:text-blue-700 hover:underline">Register here</a>
+        </p>
+
     </div>
 
-    <div class="mb-3">
-        <label class="form-label" for="password">Password</label>
-        <input type="password" id="password" name="password" class="form-control">
-        @error('password')
-            <p class="text-danger">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <button type="submit" class="btn btn-primary">Log In</button>
-</form>
-
-<p class="mt-3">
-    Don't have an account?
-    <a href="{{ route('register') }}">Register here</a>
-</p>
+</div>
 
 @endsection

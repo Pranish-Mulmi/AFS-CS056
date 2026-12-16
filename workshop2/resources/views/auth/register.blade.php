@@ -4,47 +4,31 @@
 
 @section('content')
 
-<h1>Register</h1>
+<div class="mx-auto w-full max-w-md">
 
-{{-- No role field: the role is always set by the application, never by the browser --}}
-<form method="POST" action="{{ route('register.submit') }}">
-    @csrf
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-    <div class="mb-3">
-        <label class="form-label" for="name">Name</label>
-        <input type="text" id="name" name="name" value="{{ old('name') }}" class="form-control">
-        @error('name')
-            <p class="text-danger">{{ $message }}</p>
-        @enderror
+        <h1 class="mb-6 text-center text-2xl font-semibold text-gray-900">Register</h1>
+
+        {{-- No role field: the role is always set by the application, never by the browser --}}
+        <form method="POST" action="{{ route('register.submit') }}">
+            @csrf
+
+            <x-form-input name="name" label="Name" type="text" />
+            <x-form-input name="email" label="Email" type="email" />
+            <x-form-input name="password" label="Password" type="password" />
+            <x-form-input name="password_confirmation" label="Confirm Password" type="password" />
+
+            <button type="submit" class="mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 ">Register</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Already have an account?
+            <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:text-blue-700 hover:underline">Login here</a>
+        </p>
+
     </div>
 
-    <div class="mb-3">
-        <label class="form-label" for="email">Email</label>
-        <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control">
-        @error('email')
-            <p class="text-danger">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label" for="password">Password</label>
-        <input type="password" id="password" name="password" class="form-control">
-        @error('password')
-            <p class="text-danger">{{ $message }}</p>
-        @enderror
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label" for="password_confirmation">Confirm Password</label>
-        <input type="password" id="password_confirmation" name="password_confirmation" class="form-control">
-    </div>
-
-    <button type="submit" class="btn btn-primary">Register</button>
-</form>
-
-<p class="mt-3">
-    Already have an account?
-    <a href="{{ route('login') }}">Login here</a>
-</p>
+</div>
 
 @endsection
