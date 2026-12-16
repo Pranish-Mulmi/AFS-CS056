@@ -4,55 +4,63 @@
 
 @section('content')
 
-<h1>Course Details</h1>
+<div class="mx-auto w-full max-w-3xl">
 
-<p>
-    <strong>ID:</strong>
-    {{ $course->id }}
-</p>
+    <h1 class="mb-4 text-2xl font-semibold text-gray-900">Course Details</h1>
 
-<p>
-    <strong>Name:</strong>
-    {{ $course->name }}
-</p>
+    <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
-<p>
-    <strong>Description:</strong>
-    {{ $course->description }}
-</p>
+        <dl class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
-<p>
-    <strong>Duration:</strong>
-    {{ $course->duration }} weeks
-</p>
+        <div>
+            <dt class="text-sm text-gray-500">ID</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ $course->id }}</dd>
+        </div>
 
-<p>
-    <strong>Fee:</strong>
-    {{ number_format($course->fee, 2) }}
-</p>
+        <div>
+            <dt class="text-sm text-gray-500">Name</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ $course->name }}</dd>
+        </div>
 
-<p>
-    <strong>Difficulty:</strong>
-    {{ $course->difficulty }}
-</p>
+        <div class="md:col-span-2">
+            <dt class="text-sm text-gray-500">Description</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ $course->description }}</dd>
+        </div>
 
-<p>
-    <strong>Status:</strong>
-    {{ $course->is_active ? 'Active' : 'Inactive' }}
-</p>
+        <div>
+            <dt class="text-sm text-gray-500">Duration</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ $course->duration }} weeks</dd>
+        </div>
 
-<a
-    href="{{ route('courses.edit', $course) }}"
-    class="btn btn-primary"
->
-    Edit Course
-</a>
+        <div>
+            <dt class="text-sm text-gray-500">Fee</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ number_format($course->fee, 2) }}</dd>
+        </div>
 
-<a
-    href="{{ route('courses.index') }}"
-    class="btn btn-secondary"
->
-    Back to Courses
-</a>
+        <div>
+            <dt class="text-sm text-gray-500">Difficulty</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ $course->difficulty }}</dd>
+        </div>
+
+        <div>
+            <dt class="text-sm text-gray-500">Status</dt>
+            <dd class="mt-1 font-medium text-gray-900">{{ $course->is_active ? 'Active' : 'Inactive' }}</dd>
+        </div>
+
+        </dl>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="{{ route('courses.edit', $course) }}" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto">
+                Edit Course
+            </a>
+
+            <a href="{{ route('courses.index') }}" class="inline-flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 sm:w-auto">
+                Back to Courses
+            </a>
+        </div>
+
+    </div>
+
+</div>
 
 @endsection
